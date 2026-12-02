@@ -1,7 +1,7 @@
                                                                                        Projet Tumbller — SAÉ3.2 CARRA NAZON
 
 Fonctionnement de la version finale v1.3.0
-   (3 états "STATE_STOP" "STATE_RISING" et "STATE_BALANCE")
+   
 1. Mise sous tension : le robot reste immobile au sol STATE_STOP, moteurs coupés.
 2. 1er appui sur le bouton D10 : le robot donne une impulsion pour se relever STATE_RISING, puis verrouille son équilibre dès qu'il est droit STATE_BALANCE.
 3. 2e appui sur le bouton D10 : coupure immédiate des moteurs STATE_STOP.
