@@ -1,5 +1,7 @@
                Projet Tumbller — SAÉ3.2 CARRA NAZON
 
+Les versions finales de chaque jalon sont disponibles dans Releases, les étapes intermédiaires sont consultables dans l'historique des commits des branches jalon 1, jalon 2, jalon 3
+
 Fonctionnement de la version finale v1.3.0
    
 1. Mise sous tension : le robot reste immobile au sol STATE_STOP, moteurs coupés.
