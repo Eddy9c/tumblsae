@@ -20,6 +20,8 @@ Chaque étape de l'épuration a été testée sur le robot puis enregistrée en 
 *Ce qui a été fait : mise en ligne du programme d'usine Elegoo tel quel, sans aucune modification.
 *Pourquoi : conserver une base de référence fonctionnelle avant de commencer le nettoyage.
 
+    JALON 1
+----------------------------------------------------------------------------------------------------------------------------
     v1.1.0 — Passage en un seul fichier .ino autonome
     *Ce qui a été fait :
    Suppression de tous les fichiers .h et .cpp annexes (modules d'origine + bibliothèques tierces).
@@ -42,3 +44,4 @@ Chaque étape de l'épuration a été testée sur le robot puis enregistrée en 
     Finalisation et mise au propre des commentaires dans le .ino.
  *Pourquoi   : avec les gains d'origine, le robot était trop nerveux et accélérait fortement au moindre contact. Ces réglages permettent un équilibre statique plus calme et stable sur place.
  *Validation : équilibre statique ≥ 60 s (EX1), résistance aux chocs légers et coupure sécurité en cas de chute validés.
+------------------------------------------------------------------------------------------------------------------------------
