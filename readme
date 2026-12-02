@@ -1,4 +1,51 @@
-                                SAE 3.2 Robot Tumbller CARRA NAZON
+# Projet Tumbller — SAÉ (Jalon 1 : Épuration et équilibre statique)
 
+Ce dépôt contient le firmware épuré du robot auto-équilibré **Elegoo Tumbller** (Arduino Nano / ATmega328P) réalisé dans le cadre du **Jalon 1**.
 
-V1.0.0 : Code officiel du constructeur, https://github.com/elegooofficial/ELEGOO-TumbllerV1.1-Self-Balancing-Car-Tutorial
+L'objectif est de partir du code constructeur d'origine et de l'épurer étape par étape pour obtenir **un seul fichier `.ino` 100 % autonome** (sans aucune bibliothèque externe à installer), tout en validant l'équilibre statique (**EX1 : maintien debout ≥ 60 s** et tenue après choc léger).
+
+---
+
+## Fonctionnement de la version finale (`v1.3.0`)
+
+1. **Mise sous tension :** le robot reste immobile au sol (`STATE_STOP`), moteurs coupés.
+2. **1er appui sur le bouton (`D10`) :** le robot donne une impulsion pour se relever (`STATE_RISING`), puis verrouille son équilibre dès qu'il est droit (`STATE_BALANCE`).
+3. **2e appui sur le bouton (`D10`) :** coupure immédiate des moteurs (`STATE_STOP`).
+4. **Sécurité chute :** si le robot penche au-delà de **±22°**, les moteurs se coupent automatiquement.
+
+### Compilation
+* **Carte :** Arduino Nano (ATmega328P)
+* **Dépendances :** aucune bibliothèque tierce requise (utilise uniquement `<Arduino.h>` et `<Wire.h>`).
+
+---
+
+## Historique des versions (Releases)
+
+Chaque étape de l'épuration a été testée sur le robot puis enregistrée en *Release* afin de pouvoir revenir en arrière facilement en cas de régression.
+
+### `v1.0.0` (`tumbller initial`) — Code constructeur d'origine
+* **Ce qui a été fait :** mise en ligne du programme d'usine Elegoo tel quel, sans aucune modification.
+* **Pourquoi :** conserver une base de référence fonctionnelle avant de commencer le nettoyage.
+
+### `v1.1.0` — Passage en un seul fichier `.ino` autonome
+* **Ce qui a été fait :**
+  * Suppression de tous les fichiers `.h` et `.cpp` annexes (modules d'origine + bibliothèques tierces).
+  * Regroupement de tout le code d'équilibrage dans un seul `.ino` : lecture directe du MPU6050 en I2C, filtre de Kalman intégré, gestion du temps (5 ms) et des encodeurs via les registres de l'Arduino.
+  * Conservation des gains PID d'origine pour tester la non-régression.
+* **Pourquoi :** le projet d'origine contenait une vingtaine de fichiers avec beaucoup de fonctions inutiles pour le Jalon 1 (Bluetooth, infrarouges, ultrasons, animations LED) et des bibliothèques qui posaient des problèmes de compilation. Tout regrouper dans un seul fichier autonome rend le code plus léger, lisible et compilable sur n'importe quel PC.
+* **Validation :** compilation sans erreur et équilibre conservé.
+
+### `v1.2.0` — Ajout du bouton poussoir, de la machine à états et du relevage
+* **Ce qui a été fait :**
+  * Ajout de la gestion du bouton poussoir (`D10`) avec anti-rebond de 500 ms.
+  * Création d'une machine à 3 états : `STATE_STOP`, `STATE_RISING` et `STATE_BALANCE`.
+  * Ajout de l'impulsion de relevage au premier appui et de la coupure moteur au deuxième appui.
+* **Pourquoi :** le code d'origine démarrait tout seul après un délai fixe (avec un bug sur `millis() == 2000`), ce qui manquait de sécurité pour nos tests. La machine à états permet de contrôler proprement le démarrage et l'arrêt du robot.
+* **Validation :** démarrage sécurisé, relevage au bouton et arrêt d'urgence validés.
+
+### `v1.3.0` — Réglage PID et validation finale du Jalon 1 (EX1)
+* **Ce qui a été fait :**
+  * Ajustement des gains PID (`KP_BALANCE = 48.0`, `KD_BALANCE = 0.85`, `KP_SPEED = 7.5`, `KI_SPEED = 0.15`) pour adoucir la réaction du robot.
+  * Finalisation et mise au propre des commentaires dans le `.ino`.
+* **Pourquoi :** avec les gains d'origine, le robot était trop nerveux et accélérait fortement au moindre contact. Ces réglages permettent un équilibre statique plus calme et stable sur place.
+* **Validation :** équilibre statique **≥ 60 s (EX1)**, résistance aux chocs légers et coupure sécurité en cas de chute validés.
