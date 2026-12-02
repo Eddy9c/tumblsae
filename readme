@@ -20,7 +20,7 @@ Chaque étape de l'épuration a été testée sur le robot puis enregistrée en 
 *Ce qui a été fait : mise en ligne du programme d'usine Elegoo tel quel, sans aucune modification.
 *Pourquoi : conserver une base de référence fonctionnelle avant de commencer le nettoyage.
 
-    JALON 1
+                    JALON 1
 ----------------------------------------------------------------------------------------------------------------------------
     v1.1.0 — Passage en un seul fichier .ino autonome
     *Ce qui a été fait :
