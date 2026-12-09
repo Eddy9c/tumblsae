@@ -20,10 +20,33 @@
 
 ##  Fonctionnement de la version v2.2.0
 
+###  Scénario d'utilisation
 
+| Étape | Action | État |
+|:---:|---|:---:|
+| 1 | **Mise sous tension** : les moteurs sont coupés, le robot reste immobile. | `STATE_STOP` |
+| 2 | **1er appui sur D10** : si le robot est couché, il donne une impulsion pour se relever. | `STATE_RISING` |
+| 3 | **Robot droit (±22°)** : l'équilibre se verrouille automatiquement. | `STATE_BALANCE` |
+| 4 | **Échec du relevage** : sans redressement en 1,5 s, retour à l'arrêt. | `STATE_STOP` |
+| 5 | **2e appui sur D10** : coupure immédiate des moteurs. | `STATE_STOP` |
+| 6 | **Sécurité chute** : au-delà de ±22° en équilibre, les moteurs se coupent automatiquement. | `STATE_STOP` |
 
-> ⚠️ **Le relevage autonome n'est pas inclus dans le Jalon 1.** Il est prévu pour le Jalon 2.
+###  Estimation de l'angle : filtre complémentaire
 
+Depuis la v2.2.0, le **filtre de Kalman est remplacé par un filtre complémentaire**. Toutes les 5 ms, il combine les deux capteurs du MPU6050 :
+
+| Capteur | Point fort | Point faible | Poids |
+|---|---|---|:---:|
+| **Gyroscope** | Rapide et précis à court terme | Dérive avec le temps | ~99 % |
+| **Accéléromètre** | Juste à long terme | Bruité par les vibrations | ~1 % |
+
+> **Formule :** `angle = α × (angle + gyro × dt) + (1 − α) × angle_accéléromètre`
+> avec `α = τ / (τ + dt)` ≈ 0,99 pour τ = 0,5 s et dt = 5 ms.
+
+**Améliorations apportées :**
+- **Initialisation immédiate :** au premier cycle, l'angle part de la valeur de l'accéléromètre au lieu de 0. Il est donc juste dès le premier appui, même robot couché.
+- **Correction du biais gyro :** une estimation lente compense la dérive du gyroscope, comme le faisait le Kalman.
+- **Code plus léger :** environ 3 fois moins de calculs, et chaque ligne est justifiable.
 ---
 
 ##  Compilation
