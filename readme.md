@@ -2,7 +2,7 @@
 
 **Équipe :** CARRA · NAZON
 **Carte :** Arduino Nano (ATmega328P)
-**Version actuelle :** `v1.3.0` — Jalon 1 validé
+**Version actuelle :** `v2.2.0` — Jalon 2 en cours
 
 > Les versions finales de chaque jalon sont disponibles dans **[Releases](../../releases)**.
 > Les étapes intermédiaires sont consultables dans l'historique des commits des branches `jalon1`, `jalon2` et `jalon3`.
