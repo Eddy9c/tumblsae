@@ -28,18 +28,6 @@
 
 ---
 
-##  Paramètres de réglage
-
-| Gain | Rôle | Origine | **v1.3.0** |
-|---|---|:---:|:---:|
-| `KP_BALANCE` | Correction proportionnelle à l'angle | 55.0 | **48.0** |
-| `KD_BALANCE` | Amortissement de la vitesse de chute | 0.75 | **0.85** |
-| `KP_SPEED` | Correction de la vitesse des roues | 10.0 | **7.5** |
-| `KI_SPEED` | Correction de la dérive de position | 0.26 | **0.15** |
-| `KD_TURN` | Stabilisation en rotation | 0.5 | 0.5 |
-
----
-
 ##  Historique des versions
 
 Chaque étape de l'épuration a été testée sur le robot puis publiée en Release, afin de pouvoir revenir en arrière en cas de régression.
