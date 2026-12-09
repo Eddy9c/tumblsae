@@ -11,23 +11,9 @@
 
 ##  Sommaire
 
-- [Fonctionnement](#️-fonctionnement-de-la-version-v130)
 - [Compilation](#-compilation)
 - [Paramètres de réglage](#️-paramètres-de-réglage)
 - [Historique des versions](#-historique-des-versions)
-
----
-
-##  Fonctionnement de la version v1.3.0
-
-| Étape | Action | État |
-|:---:|---|:---:|
-| 1 | **Mise sous tension** : les moteurs sont coupés, le robot reste immobile. | `STATE_STOP` |
-| 2 | **1er appui sur D10** : si le robot est tenu droit (entre -22° et +22°), l'équilibre démarre. Sinon, l'appui est refusé. | `STATE_BALANCE` |
-| 3 | **2e appui sur D10** : coupure immédiate des moteurs. | `STATE_STOP` |
-| 4 | **Sécurité chute** : au-delà de ±22°, les moteurs se coupent automatiquement. | `STATE_STOP` |
-
-> ⚠️ **Le relevage autonome n'est pas inclus dans le Jalon 1.** Il est prévu pour le Jalon 2.
 
 ---
 
