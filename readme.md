@@ -1,4 +1,4 @@
-# 🤖 Projet Tumbller — SAÉ 3.2
+#  Projet Tumbller — SAÉ 3.2
 
 **Équipe :** CARRA · NAZON
 **Carte :** Arduino Nano (ATmega328P)
@@ -9,7 +9,7 @@
 
 ---
 
-## 📋 Sommaire
+##  Sommaire
 
 - [Fonctionnement](#️-fonctionnement-de-la-version-v130)
 - [Compilation](#-compilation)
@@ -18,7 +18,7 @@
 
 ---
 
-## ⚙️ Fonctionnement de la version v1.3.0
+##  Fonctionnement de la version v1.3.0
 
 | Étape | Action | État |
 |:---:|---|:---:|
@@ -31,7 +31,7 @@
 
 ---
 
-## 🛠 Compilation
+##  Compilation
 
 | Élément | Valeur |
 |---|---|
@@ -42,7 +42,7 @@
 
 ---
 
-## 🎛️ Paramètres de réglage
+##  Paramètres de réglage
 
 | Gain | Rôle | Origine | **v1.3.0** |
 |---|---|:---:|:---:|
@@ -54,7 +54,7 @@
 
 ---
 
-## 📦 Historique des versions
+##  Historique des versions
 
 Chaque étape de l'épuration a été testée sur le robot puis publiée en Release, afin de pouvoir revenir en arrière en cas de régression.
 
