@@ -132,6 +132,8 @@ Chaque étape de l'épuration a été testée sur le robot puis publiée en Rele
   - ✅ Retour à l'arrêt en cas d'échec du relevage (timeout 1,5 s)
   - ✅ Arrêt d'urgence au 2e appui et coupure de sécurité en cas de chute conservés
 
+
+### 🔹 v2.2.0 - Remplacement du filtre de Kalman
 ---
 
 <p align="center"><i>SAÉ 3.2 — Projet Tumbller</i></p>
