@@ -66,6 +66,20 @@ Chaque étape de l'épuration a été testée sur le robot puis publiée en Rele
   - ✅ Résistance aux chocs légers
   - ✅ Coupure de sécurité en cas de chute
 
----
+### 🔹 v2.1.0 — Relevage autonome au bouton
 
+- **Ce qui a été fait :**
+  - Ajout d'un 3e état `STATE_RISING` dans la machine à états.
+  - 1er appui sur D10 : si le robot est couché (au-delà de ±30°), une impulsion moteur de 120 ms le redresse, puis l'équilibre se verrouille dès qu'il entre dans ±22°.
+  - Abandon automatique si le robot n'est pas relevé en 1,5 s.
+  - Conservation des gains PID de la v1.3.0.
+- **Pourquoi :** permettre au robot de démarrer seul depuis la position couchée, objectif du Jalon 2.
+- **Validation :**
+  - ✅ Relevage depuis la position couchée vers l'avant
+  - ✅ Relevage depuis la position couchée vers l'arrière
+  - ✅ Passage automatique en équilibre une fois droit
+  - ✅ Retour à l'arrêt en cas d'échec du relevage (timeout 1,5 s)
+  - ✅ Arrêt d'urgence au 2e appui et coupure de sécurité en cas de chute conservés
+
+---
 <p align="center"><i>SAÉ 3.2 — Projet Tumbller</i></p>
