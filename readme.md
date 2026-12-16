@@ -11,10 +11,10 @@
 
 ##  Sommaire
 
-- [Fonctionnement](#️-fonctionnement-de-la-version-v130)
-- [Compilation](#-compilation)
-- [Paramètres de réglage](#️-paramètres-de-réglage)
-- [Historique des versions](#-historique-des-versions)
+- [Fonctionnement](#️fonctionnement-de-la-version-v130)
+- [Compilation](#compilation)
+- [Paramètres de réglage](#️paramètres-de-réglage)
+- [Historique des versions](#historique-des-versions)
 
 ---
 
