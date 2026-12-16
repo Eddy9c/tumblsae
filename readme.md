@@ -13,7 +13,7 @@
 
 - [Fonctionnement](#️fonctionnement-de-la-version-v130)
 - [Compilation](#compilation)
-- [Paramètres de réglage](#️paramètres-de-réglage)
+- [Paramètres de réglage](#️parametres-de-reglage)
 - [Historique des versions](#historique-des-versions)
 
 ---
