@@ -1,4 +1,4 @@
-#  Projet Tumbller — SAÉ 3.2
+# Projet Tumbller — SAÉ 3.2
 
 **Équipe :** CARRA · NAZON
 **Carte :** Arduino Nano (ATmega328P)
@@ -9,29 +9,31 @@
 
 ---
 
-##  Sommaire
+## Sommaire
 
-- [Fonctionnement](#️-fonctionnement-de-la-version-v220)
-- [Compilation](#-compilation)
-- [Paramètres de réglage](#️-paramètres-de-réglage)
-- [Historique des versions](#-historique-des-versions)
+- [Fonctionnement](#fonctionnement-de-la-version-v220)
+- [Compilation](#compilation)
+- [Historique des versions](#historique-des-versions)
 
 ---
 
-##  Fonctionnement de la version v2.2.0
+## Fonctionnement de la version v2.2.0
 
-###  Scénario d'utilisation
+### Scénario d'utilisation
 
 | Étape | Action | État |
 |:---:|---|:---:|
 | 1 | **Mise sous tension** : les moteurs sont coupés, le robot reste immobile. | `STATE_STOP` |
-| 2 | **1er appui sur D10** : si le robot est couché, il donne une impulsion pour se relever. | `STATE_RISING` |
-| 3 | **Robot droit (±22°)** : l'équilibre se verrouille automatiquement. | `STATE_BALANCE` |
-| 4 | **Échec du relevage** : sans redressement en 1,5 s, retour à l'arrêt. | `STATE_STOP` |
-| 5 | **2e appui sur D10** : coupure immédiate des moteurs. | `STATE_STOP` |
-| 6 | **Sécurité chute** : au-delà de ±22° en équilibre, les moteurs se coupent automatiquement. | `STATE_STOP` |
+| 2 | **1er appui sur D10** : délai de 2 s pour que l'utilisateur s'écarte. Un nouvel appui annule le relevage. | `STATE_WAIT` |
+| 3 | **Fin du délai** : si le robot est couché, il donne une impulsion pour se relever. | `STATE_RISING` |
+| 4 | **Robot droit (±22°)** : l'équilibre se verrouille automatiquement. | `STATE_BALANCE` |
+| 5 | **Échec du relevage** : sans redressement en 1,5 s, retour à l'arrêt. | `STATE_STOP` |
+| 6 | **2e appui sur D10** : coupure immédiate des moteurs. | `STATE_STOP` |
+| 7 | **Arrêt d'urgence** : au-delà de ±22° en équilibre, les moteurs se coupent automatiquement. | `STATE_STOP` |
 
-###  Estimation de l'angle : filtre complémentaire
+Après chaque arrêt, le robot attend un nouvel appui sur le bouton.
+
+### Estimation de l'angle : filtre complémentaire
 
 Depuis la v2.2.0, le **filtre de Kalman est remplacé par un filtre complémentaire**. Toutes les 5 ms, il combine les deux capteurs du MPU6050 :
 
@@ -45,11 +47,30 @@ Depuis la v2.2.0, le **filtre de Kalman est remplacé par un filtre complémenta
 
 **Améliorations apportées :**
 - **Initialisation immédiate :** au premier cycle, l'angle part de la valeur de l'accéléromètre au lieu de 0. Il est donc juste dès le premier appui, même robot couché.
-- **Correction du biais gyro :** une estimation lente compense la dérive du gyroscope, comme le faisait le Kalman.
-- **Code plus léger :** environ 3 fois moins de calculs, et chaque ligne est justifiable.
+- **Correction du biais gyro :** une estimation lente compense la dérive du gyroscope, comme le faisait le filtre de Kalman.
+- **Code plus léger :** environ 3 fois moins de calculs.
+
+### Stabilisation des moteurs
+
+Les deux moteurs n'ont pas la même sensibilité : le moteur droit démarre avec moins de puissance que le gauche. La roue droite bougeait donc presque en permanence et le robot tournait en arc de cercle.
+
+- Chaque moteur reçoit désormais sa propre puissance minimale de démarrage : les deux roues démarrent en même temps.
+- Le robot compare les deux encodeurs pour corriger sa direction et rester sur place.
+
+### Moniteur série
+
+Le moniteur série (115200 bauds) affiche uniquement l'état du robot :
+
+- `En attente d'appui sur le bouton...`
+- `Appuie 1 Bouton : relevage dans 2 s, ecartez-vous du robot.`
+- `Relevage...`
+- `Equilibre actif.`
+- `Appuie 2 Bouton : arret.`
+- `ARRET D'URGENCE : inclinaison hors +/-22 deg.`
+
 ---
 
-##  Compilation
+## Compilation
 
 | Élément | Valeur |
 |---|---|
@@ -60,11 +81,13 @@ Depuis la v2.2.0, le **filtre de Kalman est remplacé par un filtre complémenta
 
 ---
 
-##  Historique des versions
+## Historique des versions
 
 Chaque étape de l'épuration a été testée sur le robot puis publiée en Release, afin de pouvoir revenir en arrière en cas de régression.
+
 <details>
 <summary><kbd>
+
 ### 🔹 v1.0.0 — Code constructeur d'origine
 </kbd><i>(Dérouler)</i></summary>
 
@@ -75,22 +98,25 @@ Chaque étape de l'épuration a été testée sur le robot puis publiée en Rele
 
 <details>
 <summary><kbd>
+
 ### 🔹 v1.1.0 — Passage en un seul fichier `.ino` autonome
 </kbd></summary>
-  
+
 - **Ce qui a été fait :**
   - Suppression de tous les fichiers `.h` et `.cpp` annexes : modules d'origine et bibliothèques tierces.
   - Regroupement de tout le code d'équilibrage dans un seul `.ino` : lecture directe du MPU6050 en I2C, filtre de Kalman intégré, cadencement à 5 ms et lecture des encodeurs via les registres de l'Arduino.
   - Conservation des gains PID d'origine.
 - **Pourquoi :** le projet d'origine contenait une vingtaine de fichiers, avec beaucoup de fonctions inutiles pour le Jalon 1 (Bluetooth, infrarouge, ultrasons, animations LED) et des bibliothèques qui posaient des problèmes de compilation. Un fichier unique rend le code plus léger, lisible et compilable sur n'importe quel PC.
 - **Validation :** ✅ compilation sans erreur et équilibre conservé.
+
 </details>
 
 <details>
-  <summary><kbd>
+<summary><kbd>
+
 ### 🔹 v1.2.0 — Bouton poussoir et machine à états
-  </kbd></summary>
-  
+</kbd></summary>
+
 - **Ce qui a été fait :**
   - Gestion du bouton poussoir D10 avec anti-rebond de 500 ms.
   - Machine à 2 états : `STATE_STOP` et `STATE_BALANCE`.
@@ -101,10 +127,11 @@ Chaque étape de l'épuration a été testée sur le robot puis publiée en Rele
 </details>
 
 <details>
-  <summary><kbd>
+<summary><kbd>
+
 ### 🔹 v1.3.0 — Réglage PID et validation du Jalon 1
-  </kbd></summary>
-  
+</kbd></summary>
+
 - **Ce qui a été fait :**
   - Ajustement des gains PID : `KP_BALANCE = 48.0`, `KD_BALANCE = 0.85`, `KP_SPEED = 7.5`, `KI_SPEED = 0.15`.
   - Finalisation et mise au propre des commentaires du `.ino`.
@@ -115,6 +142,7 @@ Chaque étape de l'épuration a été testée sur le robot puis publiée en Rele
   - ✅ Coupure de sécurité en cas de chute
 
 </details>
+
 ---
 
 ### 🔹 v2.1.0 — Relevage autonome au bouton
@@ -132,8 +160,25 @@ Chaque étape de l'épuration a été testée sur le robot puis publiée en Rele
   - ✅ Retour à l'arrêt en cas d'échec du relevage (timeout 1,5 s)
   - ✅ Arrêt d'urgence au 2e appui et coupure de sécurité en cas de chute conservés
 
+---
 
-### 🔹 v2.2.0 - Remplacement du filtre de Kalman
+### 🔹 v2.2.0 — Nouveau filtre, stabilisation des moteurs et délai de démarrage
+
+- **Ce qui a été fait :**
+  - Remplacement du filtre de Kalman par un filtre complémentaire, plus léger.
+  - Stabilisation de la sensibilité des moteurs : chaque moteur a sa propre puissance de démarrage, et le robot corrige sa direction grâce aux encodeurs.
+  - Ajout d'un délai de 2 s entre l'appui sur le bouton et le relevage (nouvel état `STATE_WAIT`).
+  - Moniteur série épuré : affichage de l'attente du bouton, du relevage, de l'équilibre et des arrêts.
+- **Pourquoi :**
+  - Le filtre complémentaire est plus simple à comprendre et à justifier que le Kalman.
+  - La roue droite bougeait presque en permanence et le robot tournait en arc de cercle.
+  - Le délai de 2 s laisse le temps à l'utilisateur de s'écarter avant que le robot se relève.
+- **Validation :**
+  - ✅ La roue droite ne bouge plus seule, le robot reste sur place
+  - ✅ Relevage après le délai de 2 s
+  - ✅ Arrêt d'urgence au-delà de ±22° et arrêt au 2e appui
+  - ✅ Messages d'état clairs sur le moniteur série
+
 ---
 
 <p align="center"><i>SAÉ 3.2 — Projet Tumbller</i></p>
