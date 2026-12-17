@@ -11,9 +11,8 @@
 
 ##  Sommaire
 
-- [Compilation](#-compilation)
-- [Paramètres de réglage](#️-paramètres-de-réglage)
-- [Historique des versions](#-historique-des-versions)
+- [Compilation](#compilation)
+- [Historique des versions](#historique-des-versions)
 
 ---
 
